@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FatherOS - Infinity Edition</title>
+
+<style>
+body{
+    margin:0;
+    background:black;
+    color:#00ffcc;
+    font-family:monospace;
+    overflow:hidden;
+    text-align:center;
+}
+#startScreen{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:black;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+button{
+    padding:15px 30px;
+    font-size:18px;
+    background:#00ffcc;
+    border:none;
+    cursor:pointer;
+    margin-top:20px;
+}
+#terminal{
+    position:absolute;
+    z-index:2;
+    padding:20px;
+    font-size:18px;
+    width:100%;
+}
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+}
+#final{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:35px;
+    display:none;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen">
+<h1>🌍 Secure Connection Maroc → Mali</h1>
+<p>Appuie pour lancer la transmission ❤️</p>
+<button onclick="startExperience()">Démarrer</button>
+</div>
+
+<div id="terminal"></div>
+<div id="final"></div>
+
+<canvas id="matrix"></canvas>
+<canvas id="fireworks"></canvas>
+
+<script>
+const birthYear = 1970; 
+const fatherName = "Mahamadou Bamba"; 
+const yourName = "Ibrahima Bamba"; 
+
+const age = new Date().getFullYear() - birthYear;
+
+function startExperience(){
+    document.getElementById("startScreen").style.display="none";
+    typeEffect();
+}
+
+// MUSIC
+function playMusic(){
+    const audio = new Audio("res/voix.mp3"); // 🔹 chemin relatif
+    audio.loop = false; // pour un message d'anniversaire, pas besoin de boucler
+    audio.volume = 1;   // volume max pour la voix
+    audio.play();
+}
+
+// TERMINAL
+const messages = [
+"Initializing FatherOS Infinity Edition...",
+"Location Source: Morocco 🇲🇦",
+"Destination Target: Mali 🇲🇱",
+"Satellite Link Established ✔",
+"Encrypted Love Transmission Active ✔",
+"",
+fatherName + ",",
+"",
+"Aujourd’hui tu célèbres " + age + " années d’honneur.",
+"",
+"Même à des milliers de kilomètres,",
+"mon respect traverse les frontières.",
+"",
+"Tu es mon premier professeur.",
+"Mon premier protecteur.",
+"Mon premier modèle.",
+"",
+"Chaque réussite que j’aurai",
+"portera ton empreinte.",
+"",
+"Distance détectée : OUI",
+"Impact émotionnel : ZERO ❤️",
+"",
+"Signature digitale confirmée...",
+"From: " + yourName,
+"",
+"Activation Celebration Protocol..."
+];
+
+let i=0,j=0;
+const terminal=document.getElementById("terminal");
+
+function typeEffect(){
+    if(i<messages.length){
+        if(j<messages[i].length){
+            terminal.innerHTML+=messages[i].charAt(j);
+            j++;
+            setTimeout(typeEffect,30);
+        }else{
+            terminal.innerHTML+="<br>";
+            j=0;
+            i++;
+            setTimeout(typeEffect,400);
+        }
+    }else{
+        celebration();
+    }
+}
+
+// MATRIX
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+const letters="01❤️";
+const fontSize=14;
+const columns=canvas.width/fontSize;
+const drops=[];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+    ctx.fillStyle="rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle="#00ff00";
+    ctx.font=fontSize+"px monospace";
+    for(let i=0;i<drops.length;i++){
+        const text=letters.charAt(Math.floor(Math.random()*letters.length));
+        ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+        if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+            drops[i]=0;
+        drops[i]++;
+    }
+}
+setInterval(draw,33);
+
+// FIREWORKS
+const fire=document.getElementById("fireworks");
+const fctx=fire.getContext("2d");
+fire.width=window.innerWidth;
+fire.height=window.innerHeight;
+let particles=[];
+
+function celebration(){
+
+    // Lancer la musique VOIX ici, après le texte vert
+    playMusic();
+
+    // Feux d’artifice
+    setInterval(()=>{
+        for(let i=0;i<200;i++){
+            particles.push({
+                x:Math.random()*fire.width,
+                y:Math.random()*fire.height,
+                dx:(Math.random()-0.5)*10,
+                dy:(Math.random()-0.5)*10,
+                life:100
+            });
+        }
+    },1000);
+
+    // Affichage du message final
+    setTimeout(()=>{
+        document.getElementById("final").style.display="block";
+        document.getElementById("final").innerHTML=
+        "🎉 JOYEUX ANNIVERSAIRE " + fatherName.toUpperCase() + " 🎉<br><br>" +
+        "Du Maroc au Mali,<br>" +
+        "Mon amour traverse les frontières ❤️<br><br>" +
+        "Signé : " + yourName;
+    },5000);
+}
+
+
+function animate(){
+    fctx.fillStyle="rgba(0,0,0,0.2)";
+    fctx.fillRect(0,0,fire.width,fire.height);
+    particles.forEach((p,i)=>{
+        p.x+=p.dx;
+        p.y+=p.dy;
+        p.life--;
+        fctx.fillStyle="#"+Math.floor(Math.random()*16777215).toString(16);
+        fctx.fillRect(p.x,p.y,3,3);
+        if(p.life<=0) particles.splice(i,1);
+    });
+    requestAnimationFrame(animate);
+}
+animate();
+</script>
+</body>
+</html>
